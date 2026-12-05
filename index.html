@@ -3,645 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA // Skin Barrier Neural Diagnostic</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #0c0e12;
-      color: #f1f5f9;
-    }
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .font-display {
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    
-    /* Ambient Glow Background Orbs */
-    .aurora-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .aurora-orb-1 {
-      position: absolute;
-      top: -15%;
-      left: 15%;
-      width: 50vw;
-      height: 50vw;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(0,0,0,0) 70%);
-      filter: blur(80px);
-    }
-    .aurora-orb-2 {
-      position: absolute;
-      top: 30%;
-      right: -10%;
-      width: 45vw;
-      height: 45vw;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.08) 0%, rgba(0,0,0,0) 70%);
-      filter: blur(90px);
-    }
-
-    /* Glass Cards */
-    .glass-panel {
-      background: rgba(18, 22, 31, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-    }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-    }
-
-    /* Luxury Cyber Custom Sliders */
-    input[type=range] {
-      -webkit-appearance: none;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      height: 7px;
-      border-radius: 9999px;
-      outline: none;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #10b981;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.6), inset 0 0 4px #ffffff;
-      border: 2px solid #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-    input[type=range]::-webkit-slider-thumb:hover {
-      transform: scale(1.22);
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.9), inset 0 0 6px #ffffff;
-    }
-    .stress-slider::-webkit-slider-thumb {
-      background: #f43f5e !important;
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.6), inset 0 0 4px #ffffff !important;
-    }
-    .stress-slider::-webkit-slider-thumb:hover {
-      box-shadow: 0 0 22px rgba(244, 63, 94, 0.9), inset 0 0 6px #ffffff !important;
-    }
-
-    /* Score Progress Gauge Ring Animation */
-    .gauge-circle {
-      transition: stroke-dashoffset 0.35s ease, stroke 0.35s ease;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
-  </style>
+  <title>Skin Barrier Predictor — Understand your daily habits</title>
+  <meta name="description" content="An educational estimate of how everyday habits such as water, sleep, sun protection, stress, sugar and skincare routine may relate to skin barrier health." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="selection:bg-emerald-500/30 selection:text-emerald-300">
+<body>
 
-  <!-- Ambient Light Orbs -->
-  <div class="aurora-bg">
-    <div class="aurora-orb-1"></div>
-    <div class="aurora-orb-2"></div>
-  </div>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
 
-  <!-- Header -->
-  <header class="border-b border-white/5 bg-[#0c0e12]/80 backdrop-blur-xl sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-black font-extrabold text-sm shadow-[0_0_20px_rgba(16,185,129,0.35)]">
-          ◈
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base font-bold tracking-tight text-white font-display">AURA // INTELLIGENCE</h1>
-            <span class="text-[9px] font-mono-code uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded">v2.0 LIVE</span>
-          </div>
-          <p class="text-[10px] tracking-widest uppercase text-stone-400 font-semibold">Multiple Linear Regression Barrier Architecture</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-2 text-xs font-mono-code text-stone-300 bg-white/[0.03] border border-white/10 px-3 py-1.5 rounded-lg">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-ping"></span>
-          <span>R²: <strong class="text-white">0.881</strong></span>
-          <span class="text-stone-600">|</span>
-          <span>MAE: <strong class="text-white">±2.8</strong></span>
-        </div>
-      </div>
+      <!-- Consistent duotone factor icons (48 grid, 1.7 stroke, soft fill) -->
+      <symbol id="f-water" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6.500 7.200 11 12.200 11 18a11 11 0 0 1-22 0c0-5.800 4.500-10.800 11-18z" fill="currentColor" fill-opacity=".16"/><path d="M18.500 27a5.500 5.500 0 0 0 5 5.500" fill="none"/></g></symbol>
+      <symbol id="f-sleep" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 30A15 15 0 0 1 18 11a15 15 0 1 0 19 19z" fill="currentColor" fill-opacity=".16"/><path d="M34 8v7M30.500 11.500h7" fill="none"/></g></symbol>
+      <symbol id="f-sun" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="8.500" fill="currentColor" fill-opacity=".16"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.300 11.300l3.500 3.500M33.200 33.200l3.500 3.500M11.300 36.700l3.500-3.500M33.200 14.800l3.500-3.500" fill="none"/></g></symbol>
+      <symbol id="f-routine" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="22" width="20" height="20" rx="5" fill="currentColor" fill-opacity=".16"/><rect x="19" y="16" width="10" height="6" rx="1.500" fill="none"/><path d="M21 16v-5a3 3 0 0 1 6 0v5M14 32h20" fill="none"/></g></symbol>
+      <symbol id="f-stress" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M5 25h9l4.500-11 6 22 5-15 3 4H43" fill="none"/></g></symbol>
+      <symbol id="f-sugar" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="18" height="16" rx="3.500" fill="currentColor" fill-opacity=".16"/><rect x="22" y="9" width="18" height="16" rx="3.500" fill="currentColor" fill-opacity=".16" transform="rotate(8 31 17)"/><path d="M13 29.500l4 1.500M28 14.500l4 1" fill="none"/></g></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#predictor">Skip to the predictor</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Skin Barrier Predictor — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#5f7358"/><path d="M16 7c3.6 4.2 6 7 6 10a6 6 0 0 1-12 0c0-3 2.4-5.8 6-10z" fill="none" stroke="#faf7f0" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Skin Barrier <span>Predictor</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="#predictor" data-nav>Predictor</a>
+        <a href="#results" data-nav>Results</a>
+        <a href="#barrier" data-nav>Skin barrier</a>
+        <a href="#how" data-nav>How it works</a>
+        <a href="#factors" data-nav>Lifestyle factors</a>
+        <a href="#about-data" data-nav>The data</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm header-cta" href="#predictor">Try the estimate</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Educational skin barrier estimate</p>
+          <h1>Your skin barrier, shaped by the small things you do every day.</h1>
+          <p class="lead">Adjust six everyday habits — water, sleep, sun protection, skincare routine, stress and sugar — and see an instant, easy-to-read estimate of how they may add up for your skin barrier.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#predictor">Start your estimate <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="hero-notes">
+            <li>Six lifestyle inputs</li>
+            <li>Instant results in your browser</li>
+            <li>Not a medical diagnosis</li>
+          </ul>
+        </div>
 
-    <!-- Top Headline & Presets -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2 border-b border-white/5">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 text-[11px] font-mono-code text-emerald-400 uppercase tracking-widest bg-emerald-950/40 border border-emerald-500/20 px-3 py-1 rounded-full">
-          <span>●</span> Empirical Derma Analytics
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white font-display">
-          Skin Barrier <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Radiance Index</span>
-        </h2>
-        <p class="text-stone-400 text-sm max-w-xl leading-relaxed">
-          Real-time deterministic prediction computing lipid matrix equilibrium from multi-axis lifestyle habits.
-        </p>
-      </div>
-
-      <!-- Quick Preset Buttons -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[11px] font-mono-code text-stone-400 uppercase tracking-wider mr-1">Presets:</span>
-        <button onclick="applyPreset(14, 9, 9, 2, 0, 9)" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 transition-all hover:scale-105 active:scale-95">
-          ✨ Peak Glow
-        </button>
-        <button onclick="applyPreset(5, 4, 2, 9, 5, 2)" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 transition-all hover:scale-105 active:scale-95">
-          💀 All-Nighter
-        </button>
-        <button onclick="applyPreset(10, 7, 6, 5, 2, 6)" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-stone-300 transition-all hover:scale-105 active:scale-95">
-          ↺ Reset Baseline
-        </button>
-      </div>
-    </div>
-
-    <!-- Section 1: Transparent Model Inspector (The Formula in High-Tech HUD) -->
-    <section class="glass-panel rounded-2xl p-6 md:p-7 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-[10px] font-mono-code font-bold text-emerald-300">LIVE MATH KERNEL</span>
-          <h3 class="text-sm font-semibold tracking-wide text-white uppercase font-display">Multiple Linear Regression Formulation</h3>
-        </div>
-        <span class="text-xs text-stone-400 font-mono-code">Deterministic · Sub-millisecond Execution</span>
-      </div>
-
-      <!-- High Tech Equation Bar with Dynamic Value Injections -->
-      <div class="p-4 md:p-5 rounded-xl bg-black/50 border border-white/10 font-mono-code text-xs md:text-sm overflow-x-auto leading-relaxed shadow-inner">
-        <span class="text-stone-300 font-bold">BarrierIndex = </span>
-        <span class="text-amber-400 font-extrabold px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/20">30</span>
-        <span class="text-emerald-400 font-semibold"> + (1 × <span id="eq_h" class="text-white bg-emerald-500/30 px-1.5 py-0.5 rounded border border-emerald-500/40 font-bold">10</span>)</span>
-        <span class="text-emerald-400 font-semibold"> + (3 × <span id="eq_sl" class="text-white bg-emerald-500/30 px-1.5 py-0.5 rounded border border-emerald-500/40 font-bold">7</span>)</span>
-        <span class="text-emerald-400 font-semibold"> + (2 × <span id="eq_sp" class="text-white bg-emerald-500/30 px-1.5 py-0.5 rounded border border-emerald-500/40 font-bold">6</span>)</span>
-        <span class="text-rose-400 font-semibold"> - (3 × <span id="eq_st" class="text-white bg-rose-500/30 px-1.5 py-0.5 rounded border border-rose-500/40 font-bold">5</span>)</span>
-        <span class="text-rose-400 font-semibold"> - (3 × <span id="eq_su" class="text-white bg-rose-500/30 px-1.5 py-0.5 rounded border border-rose-500/40 font-bold">2</span>)</span>
-        <span class="text-emerald-400 font-semibold"> + (2 × <span id="eq_ro" class="text-white bg-emerald-500/30 px-1.5 py-0.5 rounded border border-emerald-500/40 font-bold">6</span>)</span>
-      </div>
-
-      <!-- Coefficient Pills Matrix -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>Water</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-emerald-400 mt-1">+1 pt</p>
-          <span class="text-[10px] text-stone-400">per glass/day</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>Sleep</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-emerald-400 mt-1">+3 pts</p>
-          <span class="text-[10px] text-stone-400">per hour rest</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>SPF Habit</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-emerald-400 mt-1">+2 pts</p>
-          <span class="text-[10px] text-stone-400">UV defense rating</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-rose-500/20 hover:border-rose-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>Stress / Cortisol</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-rose-400 mt-1">-3 pts</p>
-          <span class="text-[10px] text-rose-400/80">Major stressor</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-rose-500/20 hover:border-rose-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>Refined Sugar</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-rose-400 mt-1">-3 pts</p>
-          <span class="text-[10px] text-rose-400/80">Glycation damage</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center justify-between text-[11px] text-stone-400 font-medium">
-            <span>Regimen Disc.</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]"></span>
-          </div>
-          <p class="text-xl font-bold font-mono-code text-emerald-400 mt-1">+2 pts</p>
-          <span class="text-[10px] text-stone-400">Cleansing protocol</span>
-        </div>
+        <figure class="hero-visual">
+          <img src="assets/hero-still-life.svg" width="800" height="820" fetchpriority="high" decoding="async"
+               alt="Illustration of a glass dropper bottle, a ceramic jar and a sprig of leaves in soft light, in muted sage and ivory tones." />
+        </figure>
       </div>
     </section>
 
-    <!-- Section 2: Interactive Controls & Radial Score HUD -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <!-- ============ Predictor ============ -->
+    <section class="section" id="predictor" aria-labelledby="predictor-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Your estimate</p>
+          <h2 id="predictor-title">Tell us about a typical day</h2>
+          <p class="section-sub">Move each slider to match your usual week. Your score updates as you go.</p>
+        </header>
 
-      <!-- Sliders Panel (7 cols) -->
-      <section class="lg:col-span-7 glass-panel rounded-2xl p-6 md:p-8 space-y-6">
-        <div class="border-b border-white/5 pb-3">
-          <h3 class="text-base font-bold text-white font-display">Daily Telemetry Inputs</h3>
-          <p class="text-xs text-stone-400">Drag sliders to feed the regression model</p>
+        <div class="presets" role="group" aria-label="Example profiles">
+          <span class="presets-label">Start from an example</span>
+          <div class="presets-buttons">
+            <button type="button" class="chip" data-preset="peak">Peak Glow</button>
+            <button type="button" class="chip" data-preset="allnighter">All-Nighter</button>
+            <button type="button" class="chip" data-preset="baseline">Baseline</button>
+          </div>
+          <button type="button" class="link-btn" id="resetBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reset
+          </button>
         </div>
 
-        <div class="space-y-6">
-          <!-- Water -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-stone-300">
-                <span class="text-sm">💧</span> Daily Water Intake
-              </span>
-              <span id="val_hydration" class="font-mono-code bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-1 rounded text-xs font-bold">10 glasses</span>
-            </div>
-            <input type="range" id="input_hydration" min="4" max="16" step="1" value="10">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>4 glasses</span><span>16 glasses</span></div>
-          </div>
+        <div class="predictor-grid">
+          <div class="inputs" id="inputGroups"><!-- rendered by js/app.js --></div>
 
-          <!-- Sleep -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-stone-300">
-                <span class="text-sm">🌙</span> Sleep Duration
-              </span>
-              <span id="val_sleep" class="font-mono-code bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-1 rounded text-xs font-bold">7 hrs</span>
-            </div>
-            <input type="range" id="input_sleep" min="4" max="10" step="1" value="7">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>4 hrs</span><span>10 hrs</span></div>
-          </div>
-
-          <!-- SPF -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-stone-300">
-                <span class="text-sm">☀️</span> Sun Protection Factor Habit
-              </span>
-              <span id="val_spf" class="font-mono-code bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-1 rounded text-xs font-bold">6 / 10</span>
-            </div>
-            <input type="range" id="input_spf" min="1" max="10" step="1" value="6">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>1 (Never)</span><span>10 (Disciplined)</span></div>
-          </div>
-
-          <!-- Stress -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-rose-400">
-                <span class="text-sm">⚡</span> Perceived Stress (Cortisol)
-              </span>
-              <span id="val_stress" class="font-mono-code bg-rose-500/10 text-rose-300 border border-rose-500/20 px-2.5 py-1 rounded text-xs font-bold">5 / 10</span>
-            </div>
-            <input type="range" id="input_stress" class="stress-slider" min="1" max="10" step="1" value="5">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>1 (Deep Calm)</span><span>10 (Overwhelmed)</span></div>
-          </div>
-
-          <!-- Sugar -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-rose-400">
-                <span class="text-sm">🍬</span> Refined Sugar Servings
-              </span>
-              <span id="val_sugar" class="font-mono-code bg-rose-500/10 text-rose-300 border border-rose-500/20 px-2.5 py-1 rounded text-xs font-bold">2 servings</span>
-            </div>
-            <input type="range" id="input_sugar" class="stress-slider" min="0" max="6" step="1" value="2">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>0 (Clean)</span><span>6+ servings</span></div>
-          </div>
-
-          <!-- Routine -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="flex items-center gap-2 text-stone-300">
-                <span class="text-sm">🧴</span> Skincare Cleansing Protocol
-              </span>
-              <span id="val_routine" class="font-mono-code bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-1 rounded text-xs font-bold">6 / 10</span>
-            </div>
-            <input type="range" id="input_routine" min="1" max="10" step="1" value="6">
-            <div class="flex justify-between text-[10px] font-mono-code text-stone-400"><span>1 (Basic Rinse)</span><span>10 (Full Barrier Regimen)</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Radial Outcome HUD (5 cols) -->
-      <section class="lg:col-span-5 glass-panel rounded-2xl p-6 md:p-8 flex flex-col justify-between gap-6">
-        <div>
-          <div class="flex items-center justify-between border-b border-white/5 pb-3">
-            <span class="text-xs uppercase font-mono-code tracking-widest text-stone-400">DIAGNOSTIC OUTCOME</span>
-            <span id="status_pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
-              Fortified Barrier
-            </span>
-          </div>
-
-          <!-- Circular SVG Radial Gauge -->
-          <div class="flex flex-col items-center justify-center my-6">
-            <div class="relative w-52 h-52 flex items-center justify-center">
-              <svg class="w-full h-full" viewBox="0 0 120 120">
-                <!-- Track -->
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8" />
-                <!-- Dynamic Progress -->
-                <circle id="gauge_bar" class="gauge-circle" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="94" stroke-linecap="round" />
+          <aside class="score-card" aria-labelledby="score-heading">
+            <h3 id="score-heading" class="panel-kicker">Skin barrier score</h3>
+            <div class="ring" id="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52" />
+                <circle class="ring-bar" id="ringBar" cx="60" cy="60" r="52" />
               </svg>
-              <!-- Center Inner Glow Core -->
-              <div class="absolute inset-4 rounded-full bg-gradient-to-b from-white/[0.04] to-black/40 border border-white/10 flex flex-col items-center justify-center backdrop-blur-md shadow-2xl">
-                <span id="score_display" class="text-5xl font-black tracking-tight text-white font-display">70</span>
-                <span class="text-[10px] font-mono-code tracking-wider text-stone-400 uppercase font-semibold">/ 100 Index</span>
+              <div class="ring-center" aria-live="polite" aria-atomic="true">
+                <span class="ring-score" id="scoreValue">–</span>
+                <span class="ring-max">out of 100</span>
               </div>
             </div>
-            <h4 id="status_title" class="text-lg font-bold text-white mt-1 font-display">Optimal Equilibrium</h4>
-            <p id="status_sub" class="text-xs text-stone-400 text-center max-w-xs mt-0.5">Cellular lipid synthesis exceeds transepidermal loss.</p>
-          </div>
-
-          <!-- Targeted Advice Box -->
-          <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
-            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold font-mono-code uppercase">
-              <span>✦</span> Dermatological Directive
+            <p class="tier-label" id="tierLabel">&nbsp;</p>
+            <div class="tier-scale" aria-hidden="true">
+              <div class="tier-track"><span class="seg seg-low"></span><span class="seg seg-mid"></span><span class="seg seg-high"></span></div>
+              <i class="tier-pin" id="tierPin"></i>
+              <div class="tier-ticks"><span style="left:0">0</span><span style="left:55%">55</span><span style="left:75%">75</span><span style="left:100%">100</span></div>
             </div>
-            <p id="advice_text" class="text-xs text-stone-300 leading-relaxed font-normal">
-              Transepidermal water loss is minimized. Cellular lipid matrix is fortified. Maintain SPF habit.
-            </p>
-          </div>
+            <p class="tier-text" id="tierText"></p>
+            <a class="btn btn-secondary btn-block" href="#results">See full breakdown</a>
+            <p class="score-note">Educational estimate — not a diagnosis.</p>
+          </aside>
         </div>
-
-        <div class="text-[11px] font-mono-code text-stone-400 border-t border-white/5 pt-4 flex items-center justify-between">
-          <span>Client Computation:</span>
-          <span class="text-emerald-400 font-semibold">&lt; 0.1ms (Zero Server Latency)</span>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Section 3: High Impact Charts -->
-    <section class="glass-panel rounded-2xl p-6 md:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-white/5 pb-4">
-        <div>
-          <h3 class="text-base font-bold text-white font-display">Visual Analytical Discovery</h3>
-          <p class="text-xs text-stone-400">Feature weight sensitivity & multidirectional routine balance</p>
-        </div>
-        <span class="text-xs font-mono-code text-stone-400 bg-white/5 px-2.5 py-1 rounded border border-white/5">DUAL ENGINE</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-        
-        <!-- Weights Chart -->
-        <div class="bg-black/30 p-5 rounded-2xl border border-white/5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-300 font-mono-code">Model Impact Weights (β)</h4>
-            <span class="text-[10px] font-mono-code text-emerald-400">Green = Boost | Red = Damage</span>
-          </div>
-          <div class="h-64">
-            <canvas id="weightsChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Radar Chart -->
-        <div class="bg-black/30 p-5 rounded-2xl border border-white/5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-300 font-mono-code">Current vs Optimal Balance</h4>
-            <span class="text-[10px] font-mono-code text-stone-400">6-Axis Vector</span>
-          </div>
-          <div class="h-64 flex justify-center">
-            <canvas id="radarChart"></canvas>
-          </div>
-        </div>
-
       </div>
     </section>
 
+    <!-- ============ Results ============ -->
+    <section class="section section-tint" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Your results</p>
+          <h2 id="results-title">What is shaping your score</h2>
+          <p class="section-sub">Every habit adds or removes points from a starting score of 30. Here is how yours add up, and where a small change would matter most.</p>
+        </header>
+
+        <div class="results-grid">
+          <article class="card">
+            <h3 class="card-title">Score breakdown</h3>
+            <p class="card-sub">Points each habit adds to or removes from your score.</p>
+            <div class="split-stats">
+              <div><span>Helping</span><strong class="pos" id="helpTotal">0</strong></div>
+              <div><span>Holding back</span><strong class="neg" id="holdTotal">0</strong></div>
+            </div>
+            <div class="dv-axis" aria-hidden="true"><span>◂ Holding back</span><span>Helping ▸</span></div>
+            <ul class="breakdown" id="breakdown"><!-- rendered --></ul>
+            <div class="breakdown-total">
+              <span>Total</span>
+              <strong id="totalValue">–</strong>
+            </div>
+            <p class="fine" id="clampNote" hidden></p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Where a small change helps most</h3>
+            <p class="card-sub">One step in the healthier direction, ranked by how many points it adds in this model.</p>
+            <ol class="reco-list" id="recoList"><!-- rendered --></ol>
+          </article>
+        </div>
+
+        <div class="tiers" id="tiers" aria-label="Score categories">
+          <article class="tier-card" data-tier="low">
+            <span class="tier-range">0 – 54</span>
+            <h3>Barrier under strain</h3>
+            <p>Pressures outweigh helpful habits in this model. Start with the first recommendation above.</p>
+          </article>
+          <article class="tier-card" data-tier="mid">
+            <span class="tier-range">55 – 74</span>
+            <h3>Room to improve</h3>
+            <p>A mix of helpful habits and pressures. A few small changes can move the score.</p>
+          </article>
+          <article class="tier-card" data-tier="high">
+            <span class="tier-range">75 – 100</span>
+            <h3>Strong barrier habits</h3>
+            <p>Most habits are working in your favour. The aim is to keep them steady.</p>
+          </article>
+        </div>
+        <p class="fine tiers-note">These categories are simple cut-offs used by this tool, not clinical thresholds.</p>
+
+        <div class="charts-grid">
+          <article class="card">
+            <h3 class="card-title">How much each habit counts</h3>
+            <p class="card-sub">Points per step in the model. Sage adds to the score, clay subtracts.</p>
+            <div class="chart-box"><canvas id="weightsChart" role="img" aria-label="Bar chart of the model weight for each habit"></canvas></div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Your habits compared with a target</h3>
+            <p class="card-sub">Each axis is shown so that further out is better, including for stress and sugar.</p>
+            <div class="chart-box"><canvas id="radarChart" role="img" aria-label="Radar chart comparing your habits with a target profile"></canvas></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skin barrier education ============ -->
+    <section class="section" id="barrier" aria-labelledby="barrier-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Skin barrier basics</p>
+          <h2 id="barrier-title">Bricks and mortar: how the barrier works</h2>
+          <p class="section-sub">The outermost layer of your skin is often described as a wall. Flat skin cells are the bricks and fatty lipids are the mortar that holds them together.</p>
+        </header>
+
+        <div class="barrier-grid">
+          <figure class="barrier-figure">
+            <img src="assets/skin-barrier-diagram.svg" width="720" height="460" loading="lazy" decoding="async"
+                 alt="Cross-section diagram. At the top, irritants are stopped at the skin surface. Below, flat skin cells are stacked like bricks with lipid layers between them. Underneath, deeper skin cells hold water that stays in." />
+            <figcaption>Simplified diagram, not to scale.</figcaption>
+          </figure>
+
+          <ol class="legend">
+            <li><span class="dot d1">1</span><div><h3>Outer surface</h3><p>The first line of defence. A healthy barrier helps keep everyday irritants such as pollution and harsh products from getting in.</p></div></li>
+            <li><span class="dot d2">2</span><div><h3>Skin cells</h3><p>Flat, tightly packed cells form the bricks of the wall.</p></div></li>
+            <li><span class="dot d3">3</span><div><h3>Lipid layers</h3><p>Fatty layers fill the gaps between cells like mortar, sealing the wall.</p></div></li>
+            <li><span class="dot d4">4</span><div><h3>Moisture stays in</h3><p>With the wall intact, less water escapes from the deeper skin, so skin tends to feel more comfortable.</p></div></li>
+          </ol>
+        </div>
+        <p class="fine barrier-note">General educational background only. This tool does not measure your barrier, and the score above is not based on this diagram.</p>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">A simple, transparent formula</h2>
+          <p class="section-sub">There is no hidden step. The score is a weighted sum of your six answers, calculated entirely in your browser.</p>
+        </header>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>You describe your habits</h3>
+            <p>Six sliders capture water, sleep, sun protection, routine, stress and sugar.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Each habit has a weight</h3>
+            <p>Helpful habits add points and pressures subtract points, starting from a base of 30.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>The total becomes your score</h3>
+            <p>The sum is rounded and kept between 0 and 100, then described in plain language.</p>
+          </li>
+        </ol>
+
+        <div class="formula card">
+          <h3 class="card-title">The formula, with your numbers</h3>
+          <p class="formula-line" id="formulaLine"><!-- rendered --></p>
+          <div class="table-wrap">
+            <table class="weights-table">
+              <caption class="sr-only">Weight of each habit in the model</caption>
+              <thead><tr><th scope="col">Habit</th><th scope="col">Effect on score</th><th scope="col">Unit</th></tr></thead>
+              <tbody id="weightsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="notice" role="note">
+          <strong>Please keep in mind.</strong>
+          This tool is an educational estimate built on a deliberately simple model. The weights are rounded values taken from a synthetic (simulated) dataset, not from clinical studies, and have not been medically validated. The score does not measure your skin, and it cannot diagnose or treat any condition. For skin concerns, speak with a qualified dermatologist or healthcare professional.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Lifestyle factors ============ -->
+    <section class="section section-tint" id="factors" aria-labelledby="factors-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Lifestyle factors</p>
+          <h2 id="factors-title">The six habits, explained</h2>
+          <p class="section-sub">What each input means, and how much it counts in this model.</p>
+        </header>
+        <div class="factor-grid" id="factorGrid"><!-- rendered --></div>
+      </div>
+    </section>
+
+    <!-- ============ About the data ============ -->
+    <section class="section" id="about-data" aria-labelledby="data-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">The data</p>
+          <h2 id="data-title">Where the numbers come from</h2>
+          <p class="section-sub">The project includes a small synthetic dataset created by a Python script. It contains no real people.</p>
+        </header>
+
+        <div class="data-grid">
+          <article class="card">
+            <h3 class="card-title">How the dataset is made</h3>
+            <ul class="plain-list">
+              <li><code>generate_skin_dataset.py</code> creates 200 simulated people with a fixed random seed, so the result is repeatable.</li>
+              <li>Habits are loosely linked, for example higher stress slightly lowers sleep and raises sugar intake.</li>
+              <li>A score is calculated from a linear equation, then random variation is added to mimic real-life differences.</li>
+              <li>The slider weights on this page are simplified, rounded versions of that equation, with water counted per glass rather than per litre.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Dataset preview</h3>
+            <p class="card-sub" id="datasetStatus">Loading <code>skin_barrier_dataset.csv</code>…</p>
+            <div class="table-wrap" id="datasetWrap" hidden>
+              <table class="data-table">
+                <caption class="sr-only">Summary of the synthetic dataset</caption>
+                <thead id="datasetHead"></thead>
+                <tbody id="datasetBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="max-w-7xl mx-auto px-6 mt-16 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 font-mono-code gap-4">
-    <p>AURA Skin Barrier Index Predictor · Multiple Linear Regression Production Demo</p>
-    <p>Engineered for High-Performance Vercel Edge Runtime</p>
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="15" fill="#5f7358"/><path d="M16 7c3.6 4.2 6 7 6 10a6 6 0 0 1-12 0c0-3 2.4-5.8 6-10z" fill="none" stroke="#faf7f0" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">Skin Barrier <span>Predictor</span></span>
+        </a>
+        <p class="footer-blurb">An educational project exploring how everyday habits may relate to skin barrier health.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-head">Explore</h2>
+        <ul>
+          <li><a href="#predictor">Predictor</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#factors">Lifestyle factors</a></li>
+          <li><a href="#about-data">The data</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-head">Project</h2>
+        <ul>
+          <li><a href="https://github.com/christyyy3/skin-barrier-pradictor" target="_blank" rel="noopener">Source on GitHub</a></li>
+          <li><a href="skin_barrier_dataset.csv" download>Download dataset (CSV)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>This website provides general educational information only. It is not medical advice, diagnosis or treatment.</p>
+    </div>
   </footer>
 
-  <!-- Real-time Mathematical Engine -->
-  <script>
-    const INTERCEPT = 30;
-    const COEFS = {
-      hydration: 1,
-      sleep: 3,
-      spf: 2,
-      stress: -3,
-      sugar: -3,
-      routine: 2
-    };
+  <!-- Mobile quick score bar -->
+  <a class="mini-score" id="miniScore" href="#results" aria-label="View your full results">
+    <span>Your score</span><strong id="miniScoreValue">–</strong><span class="mini-go">Details <svg class="icon"><use href="#i-arrow"/></svg></span>
+  </a>
 
-    const inHydration = document.getElementById('input_hydration');
-    const inSleep = document.getElementById('input_sleep');
-    const inSpf = document.getElementById('input_spf');
-    const inStress = document.getElementById('input_stress');
-    const inSugar = document.getElementById('input_sugar');
-    const inRoutine = document.getElementById('input_routine');
-
-    const scoreDisplay = document.getElementById('score_display');
-    const statusPill = document.getElementById('status_pill');
-    const statusTitle = document.getElementById('status_title');
-    const statusSub = document.getElementById('status_sub');
-    const adviceText = document.getElementById('advice_text');
-    const gaugeBar = document.getElementById('gauge_bar');
-
-    function calculateScore() {
-      const h = parseInt(inHydration.value, 10);
-      const sl = parseInt(inSleep.value, 10);
-      const sp = parseInt(inSpf.value, 10);
-      const st = parseInt(inStress.value, 10);
-      const su = parseInt(inSugar.value, 10);
-      const ro = parseInt(inRoutine.value, 10);
-
-      // Labels
-      document.getElementById('val_hydration').innerText = h + ' glasses';
-      document.getElementById('val_sleep').innerText = sl + ' hrs';
-      document.getElementById('val_spf').innerText = sp + ' / 10';
-      document.getElementById('val_stress').innerText = st + ' / 10';
-      document.getElementById('val_sugar').innerText = su + (su === 1 ? ' serving' : ' servings');
-      document.getElementById('val_routine').innerText = ro + ' / 10';
-
-      // Live Formula Elements
-      document.getElementById('eq_h').innerText = h;
-      document.getElementById('eq_sl').innerText = sl;
-      document.getElementById('eq_sp').innerText = sp;
-      document.getElementById('eq_st').innerText = st;
-      document.getElementById('eq_su').innerText = su;
-      document.getElementById('eq_ro').innerText = ro;
-
-      // Pure Integer Calculation
-      const rawScore = INTERCEPT + 
-        (COEFS.hydration * h) + 
-        (COEFS.sleep * sl) + 
-        (COEFS.spf * sp) + 
-        (COEFS.stress * st) + 
-        (COEFS.sugar * su) + 
-        (COEFS.routine * ro);
-
-      const finalScore = Math.max(0, Math.min(100, Math.round(rawScore)));
-      scoreDisplay.innerText = finalScore;
-
-      // Update Circular SVG Gauge
-      const circumference = 314.16; // 2 * PI * 50
-      const offset = circumference - (finalScore / 100) * circumference;
-      gaugeBar.style.strokeDashoffset = offset;
-
-      // Tiers and Dynamic Feedback
-      if (finalScore >= 75) {
-        gaugeBar.style.stroke = '#10b981';
-        statusPill.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.3)]";
-        statusPill.innerText = "Fortified Barrier";
-        statusTitle.innerText = "Optimal Equilibrium";
-        statusSub.innerText = "Cellular lipid synthesis exceeds transepidermal loss.";
-        adviceText.innerText = "Your lipid matrix is robust and intact. Continue broad-spectrum daily SPF and current sleep duration to maintain natural cellular resilience.";
-      } else if (finalScore >= 55) {
-        gaugeBar.style.stroke = '#f59e0b';
-        statusPill.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.3)]";
-        statusPill.innerText = "Mild Barrier Stress";
-        statusTitle.innerText = "Subclinical Vulnerability";
-        statusSub.innerText = "Stress or sugar intake is challenging barrier restoration.";
-        adviceText.innerText = "Micro-inflammation detected. Reduce refined sugars and increase daily water glasses to offset daytime cortisol elevation.";
-      } else {
-        gaugeBar.style.stroke = '#f43f5e';
-        statusPill.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30 shadow-[0_0_12px_rgba(244,63,94,0.3)]";
-        statusPill.innerText = "Compromised Barrier";
-        statusTitle.innerText = "Active Lipid Disruption";
-        statusSub.innerText = "High inflammation causing acute transepidermal loss.";
-        adviceText.innerText = "Severe depletion of stratum corneum lipids. Cut refined carbohydrates, pause harsh chemical exfoliants, and prioritize 8+ hours of sleep.";
-      }
-
-      updateRadarChart(h, sl, sp, st, su, ro);
-    }
-
-    // Chart 1: Feature Impact Weights Bar Chart
-    const ctxBar = document.getElementById('weightsChart').getContext('2d');
-    new Chart(ctxBar, {
-      type: 'bar',
-      data: {
-        labels: ['Sleep (+3)', 'Regimen (+2)', 'SPF (+2)', 'Water (+1)', 'Sugar (-3)', 'Stress (-3)'],
-        datasets: [{
-          data: [3, 2, 2, 1, -3, -3],
-          backgroundColor: [
-            '#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#fb7185', '#f43f5e'
-          ],
-          borderRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#181b23',
-            borderColor: 'rgba(255,255,255,0.1)',
-            borderWidth: 1,
-            titleFont: { family: 'Space Grotesk' },
-            bodyFont: { family: 'JetBrains Mono' }
-          }
-        },
-        scales: {
-          y: { 
-            grid: { color: 'rgba(255,255,255,0.06)' }, 
-            ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } } 
-          },
-          x: { 
-            grid: { display: false }, 
-            ticks: { color: '#94a3b8', font: { family: 'Space Grotesk', size: 11, weight: '600' } } 
-          }
-        }
-      }
-    });
-
-    // Chart 2: Futuristic Radar Chart
-    const ctxRadar = document.getElementById('radarChart').getContext('2d');
-    const radarChart = new Chart(ctxRadar, {
-      type: 'radar',
-      data: {
-        labels: ['Hydration', 'Sleep', 'SPF Habit', 'Calmness', 'Diet Balance', 'Routine'],
-        datasets: [
-          {
-            label: 'Your Habits',
-            data: [50, 50, 50, 50, 50, 50],
-            backgroundColor: 'rgba(16, 185, 129, 0.25)',
-            borderColor: '#10b981',
-            pointBackgroundColor: '#10b981',
-            borderWidth: 2,
-            pointRadius: 4,
-            pointHoverRadius: 6
-          },
-          {
-            label: 'Target',
-            data: [90, 85, 90, 80, 85, 90],
-            borderColor: 'rgba(255, 255, 255, 0.2)',
-            borderDash: [4, 4],
-            backgroundColor: 'transparent',
-            pointRadius: 0
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { 
-            position: 'bottom', 
-            labels: { color: '#94a3b8', boxWidth: 10, font: { family: 'JetBrains Mono', size: 11 } } 
-          }
-        },
-        scales: {
-          r: {
-            min: 0,
-            max: 100,
-            ticks: { display: false, stepSize: 20 },
-            pointLabels: { 
-              font: { size: 10, family: 'Space Grotesk', weight: '600' }, 
-              color: '#94a3b8' 
-            },
-            grid: { color: 'rgba(255, 255, 255, 0.08)' },
-            angleLines: { color: 'rgba(255, 255, 255, 0.08)' }
-          }
-        }
-      }
-    });
-
-    function updateRadarChart(h, sl, sp, st, su, ro) {
-      const normH = Math.round(((h - 4) / 12) * 100);
-      const normSl = Math.round(((sl - 4) / 6) * 100);
-      const normSp = Math.round(sp * 10);
-      const normSt = Math.round((11 - st) * 10);
-      const normSu = Math.round(((6 - su) / 6) * 100);
-      const normRo = Math.round(ro * 10);
-
-      radarChart.data.datasets[0].data = [normH, normSl, normSp, normSt, normSu, normRo];
-      radarChart.update('none');
-    }
-
-    function applyPreset(h, sl, sp, st, su, ro) {
-      inHydration.value = h;
-      inSleep.value = sl;
-      inSpf.value = sp;
-      inStress.value = st;
-      inSugar.value = su;
-      inRoutine.value = ro;
-      calculateScore();
-    }
-
-    [inHydration, inSleep, inSpf, inStress, inSugar, inRoutine].forEach(input => {
-      input.addEventListener('input', calculateScore);
-    });
-
-    calculateScore();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
