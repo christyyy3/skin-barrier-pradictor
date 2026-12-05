@@ -1,36 +1,59 @@
 # Skin Barrier Predictor
 
-An educational estimate of how everyday habits (water, sleep, sun protection, skincare routine, stress and refined sugar) may relate to skin barrier health. It is **not** a medical diagnosis.
+An interactive tool that explores how everyday lifestyle habits may influence skin barrier health. It estimates a skin health score based on factors such as hydration, sleep, sun protection, stress, sugar consumption, and skincare routine.
 
-## Run locally
-    python3 -m http.server 8000
-    # then open http://localhost:8000
+The predictor provides educational insights and personalized suggestions to encourage healthier skincare habits. It is not a medical diagnosis.
 
-Serving over http is needed for the dataset preview (browsers block `fetch` on `file://`). The site is fully static and works on GitHub Pages. Fonts and Chart.js load from CDNs.
+## Features
 
-## Files
-- `index.html` – structure and content
-- `css/styles.css` – design system and responsive layout
-- `js/app.js` – model, interface, charts, dataset preview
-- `assets/hero-still-life.svg` – hero illustration
-- `assets/skin-barrier-diagram.svg` – "bricks and mortar" educational diagram
-- `skin_barrier_dataset.csv`, `generate_skin_dataset.py` – unchanged
+- Interactive lifestyle and skincare input sliders
+- Real-time skin barrier score calculation
+- Support for decimal inputs
+- Personalized recommendations based on user inputs
+- Visual score breakdown and charts
+- Skin barrier health educational illustrations
+- Dataset preview
 
-## The model (unchanged)
-    Score = 30 + 1·Water + 3·Sleep + 2·SPF − 3·Stress − 3·Sugar + 2·Routine
+## Running Locally
 
-Exact decimal inputs are used in the calculation. Only the final score is rounded, then kept within 0–100. Categories: 75+ strong, 55–74 room to improve, below 55 under strain.
+1. Clone this repository.
+2. Open the project folder in your terminal.
+3. Run:
 
-| Input | Range | Step |
-|---|---|---|
-| Water (glasses) | 4–16 | 0.5 |
-| Sleep (hrs) | 4–10 | 0.5 |
-| Sun protection | 1–10 | 0.1 |
-| Stress | 1–10 | 0.1 |
-| Refined sugar (servings) | 0–6 | 0.5 |
-| Skincare routine | 1–10 | 0.1 |
+   ```bash
+   python -m http.server 8000
+   ```
 
-Typed values are clamped to the range and rounded to the input's step (e.g. 6.37 becomes 6.4).
+4. Open `http://localhost:8000` in your browser.
+
+A local HTTP server is required for the dataset preview to work correctly.
+
+## Project Structure
+
+- `index.html` – Main application
+- `css/styles.css` – Styling and responsive layout
+- `js/app.js` – Application logic and score calculation
+- `assets/` – Educational illustrations
+- `skin_barrier_dataset.csv` – Dataset
+- `generate_skin_dataset.py` – Dataset generation script
+
+## Scoring Model
+
+The predictor uses a weighted scoring model based on six lifestyle factors:
+
+```text
+Score = 30 + Water + 3(Sleep) + 2(SPF)
+        - 3(Stress) - 3(Sugar) + 2(Routine)
+```
+
+The final score is rounded and limited to a range of 0–100.
+
+| Score | Category |
+|---|---|
+| 75–100 | Strong |
+| 55–74 | Room to Improve |
+| 0–54 | Under Strain |
 
 ## Limitations
-The weights are rounded values based on a synthetic, simulated dataset. They are not clinical findings and have not been medically validated. The tool does not measure skin and cannot diagnose or treat any condition.
+
+The scoring model is based on a simulated dataset and estimated factor weights. It has not been clinically validated. The predictor is intended for educational purposes only and should not replace professional medical advice.
